@@ -4,6 +4,7 @@
  (libraries core_kernel.balanced_reducer core incremental_step_function
    core_kernel.thread_safe_queue basement core_kernel.timing_wheel
    core_kernel.weak_hashtbl)
+ (flags (:standard -w -67))
  (preprocess
   (pps ppx_jane ppx_optcomp))
  (preprocessor_deps debug.mlh))

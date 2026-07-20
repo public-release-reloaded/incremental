@@ -12,14 +12,14 @@ build: [
 ]
 depends: [
   "ocaml" {>= "5.5.0"}
-  "basement"
-  "core"
-  "core_kernel"
-  "janestreet_lru_cache"
-  "ppx_jane"
-  "ppx_optcomp"
-  "textutils_kernel"
-  "dune"                 {>= "3.17.0"}
+  "basement" {>= "v0.18~" & < "v0.19~"}
+  "core" {>= "v0.18~" & < "v0.19~"}
+  "core_kernel" {>= "v0.18~" & < "v0.19~"}
+  "janestreet_lru_cache" {>= "v0.18~" & < "v0.19~"}
+  "ppx_jane" {>= "v0.18~" & < "v0.19~"}
+  "ppx_optcomp" {>= "v0.18~" & < "v0.19~"}
+  "textutils_kernel" {>= "v0.18~" & < "v0.19~"}
+  "dune" {>= "3.17.0"}
 ]
 available: arch != "x86_32"
 synopsis: "Library for incremental computations"

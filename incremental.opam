@@ -3,7 +3,7 @@ maintainer: "Jane Street developers"
 authors: ["Jane Street Group, LLC"]
 homepage: "https://github.com/public-release-reloaded/incremental"
 bug-reports: "https://github.com/public-release-reloaded/incremental/issues"
-dev-repo: "git+https://github.com/public-release-reloaded/incremental.git#v0.18_preview.130.100+614+reloaded"
+dev-repo: "git+https://github.com/public-release-reloaded/incremental.git#v0.18_preview.130.106+341+reloaded"
 doc: "https://ocaml.janestreet.com/ocaml-core/latest/doc/incremental/index.html"
 license: "MIT"
 x-maintenance-intent: ["(latest)"]
@@ -12,13 +12,13 @@ build: [
 ]
 depends: [
   "ocaml" {>= "5.1.0"}
-  "core"
-  "core_kernel"
-  "janestreet_lru_cache"
-  "ppx_jane"
-  "ppx_optcomp"
-  "textutils_kernel"
-  "dune"                 {>= "3.17.0"}
+  "core" {>= "v0.18~" & < "v0.19~"}
+  "core_kernel" {>= "v0.18~" & < "v0.19~"}
+  "janestreet_lru_cache" {>= "v0.18~" & < "v0.19~"}
+  "ppx_jane" {>= "v0.18~" & < "v0.19~"}
+  "ppx_optcomp" {>= "v0.18~" & < "v0.19~"}
+  "textutils_kernel" {>= "v0.18~" & < "v0.19~"}
+  "dune" {>= "3.17.0"}
 ]
 available: arch != "x86_32"
 synopsis: "Library for incremental computations"

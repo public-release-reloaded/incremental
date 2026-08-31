@@ -1,0 +1,31 @@
+opam-version: "2.0"
+maintainer: "Jane Street developers"
+authors: ["Jane Street Group, LLC"]
+homepage: "https://github.com/public-release-reloaded/incremental"
+bug-reports: "https://github.com/public-release-reloaded/incremental/issues"
+dev-repo: "git+https://github.com/public-release-reloaded/incremental.git#v0.18_preview.130.106+341+reloaded"
+doc: "https://ocaml.janestreet.com/ocaml-core/latest/doc/incremental/index.html"
+license: "MIT"
+x-maintenance-intent: ["(latest)"]
+build: [
+  ["dune" "build" "-p" name "-j" jobs]
+]
+depends: [
+  "ocaml" {>= "5.1.0"}
+  "core" {>= "v0.18~" & < "v0.19~"}
+  "core_kernel" {>= "v0.18~" & < "v0.19~"}
+  "incremental" {>= "v0.18~" & < "v0.19~"}
+  "ppx_jane" {>= "v0.18~" & < "v0.19~"}
+  "ppx_optcomp" {>= "v0.18~" & < "v0.19~"}
+  "dune" {>= "3.17.0"}
+]
+available: arch != "x86_32"
+synopsis: "Debug build of the incremental library"
+description: "
+A copy of the incremental library built with internal debug assertions enabled
+(via ppx_optcomp and debug.mlh).  Used for testing incremental and its
+downstream libraries.  Kept as a separate package so the main incremental
+package does not have to build and install this assertion-heavy variant.
+
+Part of Jane Street's Core library
+"

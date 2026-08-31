@@ -108,9 +108,17 @@ let link (type a) t (node : a Node.t) =
 let unlink (type a) t (node : a Node.t) =
   let prev = node.prev_in_recompute_heap in
   let next = node.next_in_recompute_heap in
-  if phys_same
-       (This node)
-       (Uniform_array.get t.nodes_by_height node.height_in_recompute_heap)
+  (* [node] is the head of its height's list iff its [prev] link is [Null].
+
+     We must NOT use [phys_same (This node) (bucket head)] here.  On OxCaml
+     [or_null] is unboxed, so [This node] is represented identically to [node]
+     and the physical comparison finds the head.  In this build [or_null] is a
+     boxed variant ([Null | This of _]), so [This node] allocates a fresh box on
+     every evaluation and never physically equals the box already stored in
+     [nodes_by_height].  The head-check was therefore always false, the bucket
+     head was never repointed when the head node was unlinked, and the list (and
+     [length]) became corrupt. *)
+  if Or_null.is_null prev
   then Uniform_array.unsafe_set t.nodes_by_height node.height_in_recompute_heap next;
   set_prev next ~prev;
   set_next prev ~next;
